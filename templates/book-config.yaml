@@ -1,0 +1,20 @@
+# ===========================================
+# Zenn Book Configuration
+# ===========================================
+
+title: ""  # 本のタイトル
+summary: ""  # 本の説明文（トップページに表示）
+topics: []  # トピックス（5つまで）例: ["typescript", "react"]
+published: false  # true で公開
+price: 0  # 有料の場合は価格（200〜5000）
+# toc_depth: 0  # 目次の深さ（0-2、0で目次なし）
+
+# チャプターの順序（ファイル名から .md を除いたもの）
+chapters:
+  - "introduction"
+  - "chapter1"
+  - "chapter2"
+  - "conclusion"
+
+# 既存の本を上書きする場合（GitHub連携移行時に必要）
+# allow_override: true

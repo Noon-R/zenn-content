@@ -1,0 +1,27 @@
+{
+  "name": "zenn-content",
+  "version": "1.0.0",
+  "description": "Zenn記事・本の管理リポジトリ",
+  "scripts": {
+    "preview": "npx zenn preview",
+    "new:article": "npx zenn new:article",
+    "new:book": "npx zenn new:book",
+    "list:articles": "npx zenn list:articles",
+    "list:books": "npx zenn list:books",
+    "lint": "textlint articles/**/*.md books/**/*.md",
+    "lint:fix": "textlint --fix articles/**/*.md books/**/*.md"
+  },
+  "keywords": [
+    "zenn",
+    "tech-blog",
+    "documentation"
+  ],
+  "author": "",
+  "license": "MIT",
+  "devDependencies": {
+    "textlint": "^14.0.0",
+    "textlint-rule-preset-ja-technical-writing": "^10.0.0",
+    "textlint-rule-prh": "^6.0.0",
+    "zenn-cli": "^0.2.10"
+  }
+}

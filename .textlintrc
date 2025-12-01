@@ -1,0 +1,46 @@
+{
+  "filters": {},
+  "rules": {
+    "preset-ja-technical-writing": {
+      "sentence-length": {
+        "max": 150
+      },
+      "max-comma": {
+        "max": 4
+      },
+      "max-ten": {
+        "max": 3
+      },
+      "max-kanji-continuous-len": {
+        "max": 6,
+        "allow": [
+          "開発環境構築",
+          "環境変数設定",
+          "認証認可処理"
+        ]
+      },
+      "no-mix-dearu-desumasu": {
+        "preferInHeader": "",
+        "preferInBody": "ですます",
+        "preferInList": "ですます",
+        "strict": false
+      },
+      "ja-no-weak-phrase": false,
+      "ja-no-mixed-period": {
+        "allowPeriodMarks": [
+          ":",
+          "："
+        ],
+        "allowEmojiAtEnd": true
+      },
+      "no-doubled-joshi": {
+        "strict": false,
+        "allow": [
+          "か",
+          "が",
+          "に"
+        ]
+      }
+    }
+  }
+}

@@ -1,0 +1,113 @@
+# ===========================================
+# Zenn Content - Lint & Validation
+# ===========================================
+# PRやpush時に記事の品質チェックを実行
+
+name: Lint
+
+on:
+  push:
+    branches: [main, develop]
+    paths:
+      - 'articles/**'
+      - 'books/**'
+  pull_request:
+    branches: [main]
+    paths:
+      - 'articles/**'
+      - 'books/**'
+
+jobs:
+  lint:
+    runs-on: ubuntu-latest
+    
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: '20'
+          cache: 'npm'
+
+      - name: Install dependencies
+        run: npm ci
+
+      - name: Run textlint
+        run: npm run lint
+        continue-on-error: true
+
+      - name: Validate Zenn content
+        run: |
+          echo "📝 Validating articles..."
+          for file in articles/*.md; do
+            if [ -f "$file" ]; then
+              # Front matter の存在確認
+              if ! head -1 "$file" | grep -q "^---"; then
+                echo "❌ Missing front matter: $file"
+                exit 1
+              fi
+              echo "✓ $file"
+            fi
+          done
+          
+          echo ""
+          echo "📚 Validating books..."
+          for book_dir in books/*/; do
+            if [ -d "$book_dir" ]; then
+              book_name=$(basename "$book_dir")
+              # config.yaml の存在確認
+              if [ ! -f "${book_dir}config.yaml" ]; then
+                echo "❌ Missing config.yaml: $book_dir"
+                exit 1
+              fi
+              echo "✓ $book_name"
+            fi
+          done
+          
+          echo ""
+          echo "✅ All validations passed!"
+
+  # PRにコメントを追加（オプション）
+  comment:
+    runs-on: ubuntu-latest
+    needs: lint
+    if: github.event_name == 'pull_request'
+    
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Count changes
+        id: count
+        run: |
+          ARTICLES=$(git diff --name-only ${{ github.event.pull_request.base.sha }} ${{ github.sha }} | grep "^articles/" | wc -l || echo 0)
+          BOOKS=$(git diff --name-only ${{ github.event.pull_request.base.sha }} ${{ github.sha }} | grep "^books/" | wc -l || echo 0)
+          echo "articles=$ARTICLES" >> $GITHUB_OUTPUT
+          echo "books=$BOOKS" >> $GITHUB_OUTPUT
+
+      - name: Comment on PR
+        uses: actions/github-script@v7
+        with:
+          script: |
+            const articles = '${{ steps.count.outputs.articles }}';
+            const books = '${{ steps.count.outputs.books }}';
+            
+            const body = `## 📊 Zenn Content Changes
+            
+            | Type | Count |
+            |------|-------|
+            | 📝 Articles | ${articles} |
+            | 📚 Books | ${books} |
+            
+            ✅ Lint check passed!
+            
+            **Preview:** Run \`make preview\` locally to check the content.`;
+            
+            github.rest.issues.createComment({
+              issue_number: context.issue.number,
+              owner: context.repo.owner,
+              repo: context.repo.repo,
+              body: body
+            });

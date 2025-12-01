@@ -1,0 +1,38 @@
+# ===========================================
+# Zenn Content - .gitignore
+# ===========================================
+
+# Dependencies
+node_modules/
+
+# OS files
+.DS_Store
+Thumbs.db
+
+# Editor files
+*.swp
+*.swo
+*~
+.idea/
+.vscode/
+*.sublime-*
+
+# Logs
+*.log
+npm-debug.log*
+
+# Temp files
+*.tmp
+*.temp
+.cache/
+
+# Local env files
+.env
+.env.local
+
+# Build output (if any)
+dist/
+build/
+
+# Draft files (optional - remove if you want to track drafts)
+# drafts/
